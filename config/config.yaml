@@ -1,0 +1,35 @@
+
+# Global configuration for strategy, risk, and execution
+
+account:
+  base_currency: USD
+  min_cash_buffer_pct: 0.2        # keep at least 20% cash buffer after collateral
+  max_daily_new_positions: 5
+  trading_hours_only: true        # only during regular trading hours
+
+risk:
+  per_ticker_max_short_puts: 3
+  portfolio_max_collateral: 200000   # USD
+  per_order_max_notional: 50000      # strike*100*qty limit
+  max_spread_slippage_pct: 0.25      # acceptable % of bid/ask spread as slippage
+  max_mid_deviation_pct: 3           # deviation from mid before abort (preview vs model)
+
+strategy:
+  target_delta: -0.20
+  min_days_to_expiry: 7
+  max_days_to_expiry: 60
+  min_iv_rank: 0.0
+  prefer_weeklies: true
+
+execution:
+  dry_run_default: true
+  time_in_force: GTC
+  price_mode: mid_minus_bp         # options: mid, bid, mid_minus_bp
+  mid_minus_bp: 2                  # basis points of premium to shade down for faster fills
+  preview_required: true
+  submit_enabled: false
+
+paths:
+  storage_state: schwab.storage.json
+  logs_dir: logs
+  snapshots_dir: snapshots
